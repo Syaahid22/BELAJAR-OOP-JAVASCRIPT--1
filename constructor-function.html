@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Belajar OOP Javascript - Constructor Function</title>
+</head>
+<body>
+    <script>
+        // Constructor function
+        function Person(name, age) {
+            this.name = name; // Property 'name'
+            this.age = age; // Property 'age'
+            this.sayHello = function(name) { // Method 'sayHello'
+                console.info(`Hello ${name}, my name is ${this.name} and I am ${this.age} years old.`);
+            };
+        }
+
+        // Object instance
+        const person1 = new Person();
+        person1.name = "Syahid"; // Set property 'name'
+        person1.age = 18; // Set property 'age'
+        person1.sayHello("Syahrul"); //Call the method
+
+        const person2 = new Person("Hisyam",19); // Create another instance with parameters
+        person2.sayHello("Syahrul"); // Call the method
+
+        console.info(person1);
+        console.info(person2);
+    </script>
+</body>
+</html>

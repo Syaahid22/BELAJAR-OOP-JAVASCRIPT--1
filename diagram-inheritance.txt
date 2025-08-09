@@ -1,0 +1,11 @@
+DIAGRAM INHERITANCE
+
+student1
+ │
+ └── [[Prototype]] → Student.prototype
+        │
+        └── [[Prototype]] → Person.prototype
+               │
+               └── [[Prototype]] → Object.prototype
+                      │
+                      └── null

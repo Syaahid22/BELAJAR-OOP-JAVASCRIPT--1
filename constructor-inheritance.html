@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Belajar OOP Javascript - Constructor Inheritance</title>
+</head>
+<body>
+    <script>
+        // Constructor function pertama (Parent)
+        function Person(name, age) {
+            this.name = name; // Property 'name'
+            this.age = age; // Property 'age'
+        }
+
+        // Method di prototype (dibagi antar semua instance)
+        Person.prototype.sayHello = function() {
+            console.info(`Hello, my name is ${this.name} and I am ${this.age} years old.`);
+        };
+
+        // Constructor function kedua (Child)
+        function Student(name, age, major) {
+            Person.call(this, name, age); // Call the parent constructor
+            this.major = major; // Property 'major'
+        }
+
+        // Set prototype inheritance
+        Student.prototype = Object.create(Person.prototype);
+        Student.prototype.constructor = Student;
+
+        // Method khusus Student
+        Student.prototype.study = function() {
+            console.info(`I am studying ${this.major}.`);
+        };
+
+        // Object instance dari Person
+        const person1 = new Person("Syahrul", 18);
+        person1.sayHello();
+            console.info(person1);
+
+        // Object instance dari Student
+        const student1 = new Student("Hisyam", 19, "Computer Science");
+        student1.sayHello();
+        student1.study();
+            console.info(student1);
+
+        const student2 = new Student("Syahid", 20, "Mathematics");
+        student2.sayHello();
+        student2.study();
+            console.info(student2);
+
+        // Demonstrating inheritance
+            console.info(`Student Name: ${student1.name}, Age: ${student1.age}, Major: ${student1.major}`);
+            console.info(`Student Name: ${student2.name}, Age: ${student2.age}, Major: ${student2.major}`);
+    </script>
+</body>
+</html>
